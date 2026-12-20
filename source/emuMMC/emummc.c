@@ -494,11 +494,12 @@ uint64_t sdmmc_wrapper_read(void *buf, uint64_t bufSize, int mmc_id, unsigned in
             if (first_sd_read)
             {
                 first_sd_read = false;
-                if (emuMMC_ctx.EMMC_Type == emuMMC_SD_Raw)
+                if (emuMMC_ctx.EMMC_Type == emuMMC_SD_Raw || emuMMC_ctx.EMMC_Type == emuMMC_SD_File)
                 {
                     // Because some SD cards have issues with emuMMC's driver
                     // we currently swap to FS's driver after first SD read
-                    // for raw based emuMMC
+                    // for SD based emuMMC (raw and file-based).
+                    // FS has initialized the SD card itself at this point.
                     custom_driver = false;
                     // FS will handle sd mutex w/o custom driver from here on
                     unlock_mutex(sd_mutex);
